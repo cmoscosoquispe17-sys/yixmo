@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YIXMO · App de compra y venta de papa por sacos y kilos</title>
+<meta name="description" content="YIXMO: app para registrar la compra y venta de papa por sacos y kilos. Pesa cada saco, calcula importes, controla deudas y almacén, y envía tickets PDF por WhatsApp. Funciona sin internet. Descarga gratis para Android.">
+<meta name="keywords" content="YIXMO, app papa, compra venta de papa, sacos, kilos, balanza, ticket, almacén, Perú">
+<link rel="canonical" href="https://cmoscosoquispe17-sys.github.io/yixmo/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YIXMO · Compra y venta de papa por sacos y kilos">
+<meta property="og:description" content="Pesa cada saco, calcula importes, controla deudas y almacén, y envía tickets PDF por WhatsApp. Descarga para Android.">
+<meta property="og:url" content="https://cmoscosoquispe17-sys.github.io/yixmo/">
+<meta property="og:locale" content="es_PE">
+<meta name="theme-color" content="#0a3b23">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4b400'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial' font-weight='900' font-size='40' fill='%230a3b23'%3EY%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YIXMO","operatingSystem":"Android, Windows","applicationCategory":"BusinessApplication","inLanguage":"es","softwareVersion":"2.6.0","description":"App para registrar la compra y venta de papa por sacos y kilos, con tickets PDF, deudas y almacén.","url":"https://cmoscosoquispe17-sys.github.io/yixmo/","downloadUrl":"https://github.com/cmoscosoquispe17-sys/yixmo/releases/latest/download/yixmo.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"PEN"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1f15);--ink:light-dark(#12241a,#eef5ef);--soft:light-dark(#4d5f54,#b5c8bb);
+--g:#0f5a34;--g2:light-dark(#0f5a34,#7fd3a1);--deep:#0a3b23;--gold:#f4b400;--gold2:light-dark(#a66f00,#ffcf4d);
+--brown:#8a5a2b;--card:light-dark(#f3f8f4,#12301f);--line:light-dark(#d7e6dc,#24493a);--warn:light-dark(#fff4d1,#3a2e0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:900}
+h3{font-size:21px;font-weight:800}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--g2)}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:18px;min-height:62px}
+.logo{font:900 26px Archivo,sans-serif;letter-spacing:.5px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--gold);color:var(--deep);font-size:20px}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.scroll a{flex:none;color:#d8eadf;text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 11px;border-radius:8px}
+.scroll a:hover,.scroll a:focus-visible{background:#ffffff1f;color:#fff}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 10%,#1d7a49 0,var(--g) 40%,var(--deep) 100%);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:900;margin-bottom:.3em}
+.hero p{font-size:19px;color:#dcefe3}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 22px;border-radius:14px;font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn svg{width:24px;height:24px;flex:none}
+.b1{background:var(--gold);color:#1d1500}
+.b2{background:#ffffff1a;color:#fff;border:1.5px solid #ffffff55}
+.btn:focus-visible,.scroll a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mini{font-size:13.5px;color:#bcd9c7}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;padding:0;list-style:none}
+.facts li{display:flex;gap:8px;align-items:center;font-weight:600;color:#fff}
+.facts li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.art{width:100%;height:auto;display:block;max-height:640px}
+/* trio */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.tile{border-radius:20px;padding:24px;color:#fff}
+.tile h3{font-size:26px;margin-bottom:.3em}
+.tile p{margin:0;color:#ffffffe0}
+.t1{background:var(--g)}.t2{background:var(--brown)}.t3{background:#14507a}
+/* steps */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,30px)}
+.box.hl{border:2px solid var(--gold)}
+ol.st{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
+ol.st li{counter-increment:s;position:relative;padding:0 0 16px 52px}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:800 16px Archivo,sans-serif}
+ol.st li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:4px;width:2px;background:var(--line)}
+ol.st b{display:block}
+.k{display:inline-block;font:700 13.5px Inter,sans-serif;background:var(--deep);color:#fff;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--gold2);margin-bottom:6px}
+.note{background:var(--warn);border-radius:14px;padding:14px 18px;margin-top:18px}
+.note p{margin:0}
+/* deep band */
+.dark{background:var(--deep);color:#eaf4ee}
+.dark .lead{color:#b9d6c4}
+.dark .box{background:#ffffff10;border-color:#ffffff24}
+.dark ol.st li::before{background:var(--gold);color:#1d1500}
+.dark ol.st li:not(:last-child)::after{background:#ffffff30}
+.dark .k{background:var(--gold);color:#1d1500}
+/* folders */
+.tree{font:600 15px/1.9 Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;overflow-x:auto}
+.tree div{white-space:nowrap}.tree i{font-style:normal;color:var(--soft);font-weight:500}
+/* security grid */
+.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.sec div{border-top:4px solid var(--gold);background:var(--card);border-radius:4px 4px 16px 16px;padding:18px 20px}
+.sec b{display:block;font:800 18px Archivo,sans-serif;margin-bottom:4px}
+.sec p{margin:0;color:var(--soft);font-size:15.5px}
+/* creator */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.vs ul{margin:8px 0 0;padding-left:20px}
+.yes{border-left:6px solid var(--g2)}.no{border-left:6px solid #c0392b}
+/* legal */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:14px}
+summary{cursor:pointer;padding:18px 22px;font:800 19px Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--gold2)}
+details[open] summary::after{content:"–"}
+.legal{padding:0 22px 20px}
+.legal ol{padding-left:22px;margin:0}
+.legal li{margin-bottom:10px;max-width:75ch}
+.blank{background:var(--warn);border-bottom:2px dashed var(--gold2);padding:0 6px;font-weight:700}
+.faq details summary{font-size:17px}
+.faq .legal p{margin:0}
+footer{background:#06251a;color:#b9d6c4;font-size:14.5px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:900px){.hero .in,.two,.vs{grid-template-columns:minmax(0,1fr)}.trio,.sec{grid-template-columns:repeat(2,minmax(0,1fr))}.art{max-height:470px}}
+@media(max-width:560px){.trio,.sec{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}nav .in{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{animation:none!important}}
+.float{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+ <div class="in">
+  <a class="logo" href="#inicio"><b>Y</b>YIXMO</a>
+  <div class="scroll">
+   <a href="#descargar">Descargar</a>
+   <a href="#primera-vez">Primera vez</a>
+   <a href="#registro-empresa">Empresa (RUC)</a>
+   <a href="#registro-persona">Persona (DNI)</a>
+   <a href="#manual">Manual de uso</a>
+   <a href="#seguridad">Seguridad</a>
+   <a href="#recuperar">Recuperar</a>
+   <a href="#terminos">Términos</a>
+   <a href="#privacidad">Privacidad</a>
+   <a href="#preguntas">Preguntas</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero band" id="inicio">
+ <div class="in">
+  <div>
+   <h1>Tus compras y ventas de papa, saco por saco, en tu celular</h1>
+   <p>YIXMO registra cada saco con su peso, variedad y calidad, calcula el importe, lleva tus deudas y tu almacén, y te da un ticket PDF listo para enviar por WhatsApp. Funciona sin internet.</p>
+   <div class="btns" id="descargar">
+    <a class="btn b1" href="https://github.com/cmoscosoquispe17-sys/yixmo/releases/latest/download/yixmo.apk" id="apk">
+     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.86 3.22a11.4 11.4 0 00-9.78 0L5.25 5.9a.4.4 0 00-.69.4L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+     Descargar para Android (APK)</a>
+    <span class="btn b2" aria-disabled="true">
+     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 00-3.6-2c-1.5-.2-3 .9-3.7.9s-2-.9-3.2-.8a4.8 4.8 0 00-4 2.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 001.3-2.7 4.2 4.2 0 01-2.3-3.9zM14 5.3a4.3 4.3 0 001-3.1 4.4 4.4 0 00-2.9 1.5 4.1 4.1 0 00-1 3 3.6 3.6 0 002.9-1.4z"/></svg>
+     iPhone y iPad: próximamente</span>
+   </div>
+   <p class="mini">Versión 2.6.0 · También en computadora Windows. Descarga gratuita.</p>
+   <ul class="facts">
+    <li>Sin internet</li><li>Datos solo en tu equipo</li><li>Copia diaria automática y cifrada</li><li>Ley 29733</li>
+   </ul>
+  </div>
+  <svg class="art" viewBox="0 0 560 600" role="img" aria-label="Celular con la pantalla de bienvenida de YIXMO junto a sacos de papa y una balanza">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8a57"/><stop offset="1" stop-color="#0a3b23" stop-opacity="0"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6b3c"/><stop offset=".55" stop-color="#138a4c"/><stop offset="1" stop-color="#d9a400"/></linearGradient>
+    <linearGradient id="sack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d3a6"/><stop offset="1" stop-color="#c9a86e"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef0"/><stop offset="1" stop-color="#9aa8ad"/></linearGradient>
+   </defs>
+   <circle cx="330" cy="250" r="230" fill="url(#sky)" opacity=".55"/>
+   <ellipse cx="280" cy="560" rx="270" ry="26" fill="#062918" opacity=".55"/>
+   <!-- balanza -->
+   <g>
+    <rect x="28" y="452" width="230" height="22" rx="6" fill="url(#metal)"/>
+    <rect x="40" y="474" width="206" height="70" rx="8" fill="#5c6b70"/>
+    <rect x="40" y="474" width="206" height="12" fill="#4a575b"/>
+    <rect x="70" y="496" width="146" height="36" rx="6" fill="#0d1a14"/>
+    <text x="206" y="523" text-anchor="end" font-family="Archivo,sans-serif" font-weight="800" font-size="24" fill="#7dff9e">103.50</text>
+    <text x="80" y="523" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#7dff9e">kg</text>
+   </g>
+   <!-- saco sobre la balanza -->
+   <g>
+    <path d="M62 452c-10-60 4-150 22-196l120 0c18 46 32 136 22 196z" fill="url(#sack)"/>
+    <path d="M190 256c18 46 32 136 22 196h14c10-60-4-150-22-196z" fill="#b08d55"/>
+    <path d="M84 256c-6-14-2-28 12-32 20 8 72 8 96 0 14 4 18 18 12 32z" fill="#d8bd86"/>
+    <path d="M96 238c18 10 70 10 96 0" stroke="#8a6a35" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M84 300h120M78 360h134M74 420h142" stroke="#b39260" stroke-width="2" opacity=".6"/>
+    <rect x="96" y="318" width="96" height="46" rx="6" fill="#0f5a34"/>
+    <text x="144" y="347" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="17" fill="#f4b400">YUNGAY I</text>
+    <ellipse cx="118" cy="232" rx="16" ry="12" fill="#c58a4a"/><ellipse cx="150" cy="226" rx="18" ry="13" fill="#b67a3d"/><ellipse cx="178" cy="233" rx="14" ry="11" fill="#d39a58"/>
+   </g>
+   <!-- papas sueltas -->
+   <ellipse cx="292" cy="548" rx="22" ry="15" fill="#b67a3d"/><ellipse cx="286" cy="543" rx="8" ry="4" fill="#d9a46a"/>
+   <ellipse cx="328" cy="556" rx="17" ry="12" fill="#c58a4a"/>
+   <ellipse cx="520" cy="552" rx="19" ry="13" fill="#9c6630"/>
+   <!-- celular -->
+   <g class="float">
+    <rect x="300" y="60" width="236" height="470" rx="34" fill="#0b1310"/>
+    <rect x="306" y="66" width="224" height="458" rx="29" fill="#1b2a23"/>
+    <rect x="314" y="74" width="208" height="442" rx="23" fill="#f6faf7"/>
+    <path d="M314 97a23 23 0 0123-23h162a23 23 0 0123 23v123H314z" fill="url(#scr)"/>
+    <rect x="392" y="82" width="52" height="8" rx="4" fill="#0b1310"/>
+    <text x="418" y="132" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="13" fill="#fff">BIENVENIDO A</text>
+    <text x="418" y="178" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="44" fill="#fff">YIXMO</text>
+    <text x="418" y="202" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#e8f5ec">Compra y venta por sacos y kilos</text>
+    <rect x="328" y="238" width="180" height="46" rx="11" fill="#1565c0"/>
+    <text x="418" y="267" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#fff">INGRESAR</text>
+    <text x="330" y="306" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="#22332a">¿Primera vez? Regístrese:</text>
+    <rect x="328" y="316" width="180" height="40" rx="11" fill="#2e7d32"/>
+    <text x="418" y="340" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="10.5" fill="#fff">REGISTRARME COMO EMPRESA</text>
+    <rect x="328" y="364" width="180" height="40" rx="11" fill="#00796b"/>
+    <text x="418" y="388" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9.6" fill="#fff">REGISTRARME COMO PERSONA</text>
+    <rect x="328" y="420" width="180" height="70" rx="12" fill="#eef5f0" stroke="#d7e6dc"/>
+    <text x="340" y="442" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#5a6b60">TICKET V-000124</text>
+    <text x="340" y="462" font-family="Inter,sans-serif" font-size="9.5" fill="#22332a">10 sacos · 1 058.0 kg</text>
+    <text x="496" y="480" text-anchor="end" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="#0f5a34">S/ 1 692.80</text>
+    <text x="418" y="507" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#8a9a90">Versión 2.6.0 · Términos y privacidad</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="que-es">
+ <div class="in">
+  <h2>Tres botones y listo</h2>
+  <p class="lead">Al entrar ves tu negocio y tres botones grandes. No necesitas saber de computadoras: todo se hace tocando.</p>
+  <div class="trio">
+   <div class="tile t1"><h3>Compra</h3><p>Pesa cada saco que compras al productor. La app suma kilos e importe y te da la liquidación en PDF.</p></div>
+   <div class="tile t2"><h3>Venta</h3><p>Registra lo que vendes a tus clientes, por saco o por lote, con el precio de cada variedad y calidad.</p></div>
+   <div class="tile t3"><h3>Registros</h3><p>Todo lo que hiciste por día, semana, quincena o mes: pagados, deudas y tu almacén. Descarga en Excel.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="primera-vez">
+ <div class="in">
+  <h2>¿Es tu primera vez o ya te registraste?</h2>
+  <p class="lead">Elige tu caso. El registro se hace una sola vez; después solo entras con tu PIN.</p>
+  <div class="two">
+   <div class="box">
+    <span class="tag">Primera vez</span>
+    <h3>Me registro por primera vez</h3>
+    <ol class="st">
+     <li><b>Instala YIXMO y ábrelo.</b>Verás la pantalla “Bienvenido a YIXMO”.</li>
+     <li><b>Elige cómo te registras.</b>Toca <span class="k">REGISTRARME COMO EMPRESA</span> si tienes RUC, o <span class="k">REGISTRARME COMO PERSONA NATURAL</span> si usas tu DNI.</li>
+     <li><b>Completa los 3 pasos.</b>Quién es, Su empresa y Su acceso (abajo está cada paso en detalle).</li>
+     <li><b>Confirma tu correo.</b>Te llega un código de 6 números. Escríbelo en la app (si no llega, revisa la carpeta de spam o toca “No me llegó: enviar otra vez”).</li>
+     <li><b>Espera tu código de acceso.</b>El creador de YIXMO recibe tu registro y te envía a tu correo un código de acceso personal. Mientras tanto ya puedes entrar y mirar la app.</li>
+     <li><b>Actívate.</b>En la pantalla de inicio toca <span class="k">TENGO MI CÓDIGO DE ACCESO</span> y escríbelo. Se habilitan Compra y Venta y empieza tu copia diaria automática.</li>
+    </ol>
+   </div>
+   <div class="box">
+    <span class="tag">Ya registrado</span>
+    <h3>Ya tengo mi cuenta</h3>
+    <ol class="st">
+     <li><b>Toca INGRESAR.</b>Escribe tu usuario o correo.</li>
+     <li><b>Escribe tu clave o tu PIN.</b>En tu mismo equipo basta el PIN de 4 números. Toca <span class="k">ENTRAR</span>.</li>
+     <li><b>¿Equipo nuevo o cambiaste de celular?</b>Entra con tu correo y tu clave completa. La app reconoce tu cuenta, te pide crear un PIN y recupera sola tu última copia diaria: vuelven tus compras, ventas, deudas y almacén (ver <a href="#recuperar" style="color:var(--gold)">Recuperar</a>).</li>
+     <li><b>Al terminar.</b>Toca el botón de salir para cerrar sesión si otras personas usan el equipo.</li>
+    </ol>
+    <div class="note" style="color:var(--ink)"><p><b>Importante:</b> la pantalla de entrada nunca muestra la lista de usuarios. Cada persona ve solo su propio negocio.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="registro-empresa">
+ <div class="in">
+  <h2>Manual de registro como empresa (RUC)</h2>
+  <p class="lead">Para S.A.C., S.A., S.R.L., E.I.R.L., cooperativas, asociaciones y personas naturales con negocio que emiten con RUC.</p>
+  <div class="two">
+   <div class="box">
+    <h3>Paso 1 · Quién es</h3>
+    <ol class="st">
+     <li><b>Tipo de documento: RUC.</b>Ya viene marcado al tocar “Registrarme como empresa”.</li>
+     <li><b>Número de RUC.</b>11 números. RUC 20 para empresas, RUC 10 para persona natural con negocio.</li>
+     <li><b>Sus nombres y apellidos.</b>De la persona que maneja la cuenta.</li>
+    </ol>
+    <h3 style="margin-top:14px">Paso 2 · Su empresa</h3>
+    <ol class="st">
+     <li><b>Nombre comercial.</b>Sale grande en la cabecera de cada ticket.</li>
+     <li><b>Razón social.</b>Exactamente como figura en SUNAT.</li>
+     <li><b>Tipo de empresa.</b>S.A.C., S.A., S.R.L., E.I.R.L., Cooperativa, Asociación, etc.</li>
+     <li><b>Dirección, celular y logo.</b>Opcionales. El logo (PNG o JPG) aparece en tus tickets; puedes subirlo después.</li>
+    </ol>
+   </div>
+   <div class="box hl">
+    <h3>Paso 3 · Su acceso</h3>
+    <ol class="st">
+     <li><b>Correo.</b>Gmail u otro que revises seguido: ahí llegan tus códigos.</li>
+     <li><b>Usuario.</b>Sin espacios. Con él entras.</li>
+     <li><b>Clave.</b>8 o más caracteres, con letras y números. Repítela. Esta clave es la única llave de tus copias de seguridad: no la olvides.</li>
+     <li><b>PIN de 4 números.</b>Para entrar rápido cada día en tu equipo. Repítelo.</li>
+     <li><b>Acepta los Términos y la Política de privacidad.</b>Marca la casilla “Leí y acepto…”. Puedes leerlos completos en esta página.</li>
+     <li><b>Confirma el código de 6 números</b> que llega a tu correo y espera tu código de acceso.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="registro-persona" style="background:var(--card)">
+ <div class="in">
+  <h2>Manual de registro como persona natural (DNI)</h2>
+  <p class="lead">Para el comerciante que trabaja solo, sin RUC. También sirve con carné de extranjería o pasaporte.</p>
+  <div class="two">
+   <div class="box" style="background:var(--bg)">
+    <ol class="st">
+     <li><b>Toca REGISTRARME COMO PERSONA NATURAL.</b>El tipo de documento ya viene en DNI. Si eres extranjero, cámbialo a Carné de extranjería o Pasaporte.</li>
+     <li><b>Número de DNI (8 números) y tus nombres y apellidos.</b></li>
+     <li><b>Nombre comercial.</b>Puede ser tu nombre o el de tu puesto, por ejemplo “Papas Don Lucho”. Sale en tus tickets.</li>
+     <li><b>Tipo: Persona natural.</b>Dirección, celular y logo son opcionales.</li>
+    </ol>
+   </div>
+   <div class="box" style="background:var(--bg)">
+    <ol class="st" style="counter-reset:s 4">
+     <li><b>Correo, usuario, clave y PIN.</b>Igual que en el registro de empresa.</li>
+     <li><b>Acepta Términos y Privacidad.</b></li>
+     <li><b>Confirma el código de 6 números</b> de tu correo.</li>
+     <li><b>Activa tu cuenta</b> con el código de acceso que te entrega el creador de YIXMO.</li>
+    </ol>
+    <div class="note"><p><b>¿Un grupo de comerciantes sin documento?</b> Elige “Grupo sin documento tributario” y escribe el nombre y DNI del responsable del grupo.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="manual">
+ <div class="in">
+  <h2>Manual de funcionamiento paso a paso</h2>
+  <p class="lead">Así se hace una compra o una venta completa, desde el primer saco hasta el ticket enviado.</p>
+  <div class="two">
+   <div class="box">
+    <h3>Compra o venta</h3>
+    <ol class="st">
+     <li><b>Toca COMPRA o VENTA.</b></li>
+     <li><b>Elige la variedad.</b>Yungay, Perricholi, Canchán, Única, Amarilla, Huayro, Camotillo, Andina, o agrega la tuya con el botón +. Puedes mezclar varias variedades en el mismo ticket.</li>
+     <li><b>Elige la calidad y su precio por kilo.</b>Calidad I, II o III. La app recuerda el último precio que usaste.</li>
+     <li><b>Indica de dónde.</b>En compra, “Entra a” Almacén o Puesto. En venta, “Sale de”.</li>
+     <li><b>Pesa cada saco.</b>Escribe el peso o tócalo; cada saco se guarda al instante y puedes editarlo o eliminarlo. Para muchos sacos pesados juntos usa <span class="k">LOTE</span>.</li>
+     <li><b>Pago.</b>Si pagó todo, no toques nada. Si quedó debiendo, marca DEBE y escribe el adelanto.</li>
+     <li><b>Revisa el ticket</b> antes de guardar: detalle de sacos, resumen por variedad y calidad, y pago. Toca Corregir si algo está mal.</li>
+     <li><b>Guarda.</b>Se crea el número (C- para compras, V- para ventas) y el PDF con código QR.</li>
+     <li><b>Envía.</b>Por WhatsApp, Telegram, Gmail o el menú Compartir de tu celular.</li>
+    </ol>
+   </div>
+   <div>
+    <div class="box">
+     <h3>Registros</h3>
+     <ol class="st">
+      <li><b>Elige el periodo:</b> día, semana, quincena o mes.</li>
+      <li><b>Pestañas:</b> Todo, Pagados, Deudas y Almacén.</li>
+      <li><b>Deudas:</b> toca <span class="k">REGISTRAR PAGO</span> para un abono o <span class="k">PAGÓ TODO</span> para cerrarla.</li>
+      <li><b>Almacén:</b> ves lo comprado menos lo vendido en Almacén y en Puesto. Mueve sacos con <span class="k">TRASLADAR SACOS</span>.</li>
+      <li><b>Excel:</b> descarga el periodo con hojas de resumen, detalle, pagos y almacén.</li>
+     </ol>
+    </div>
+    <div class="note"><p><b>Un ticket guardado no se borra: se anula</b>, para que siempre quede constancia. El ticket de YIXMO es un comprobante interno; no reemplaza la boleta ni la factura de SUNAT.</p></div>
+   </div>
+  </div>
+  <h3 style="margin-top:40px">Tus carpetas se crean solas en tu equipo</h3>
+  <p>No tienes que crear nada. La primera vez que guardas un ticket, YIXMO arma estas carpetas dentro de tu celular, tablet o laptop, separadas por negocio:</p>
+  <div class="tree" role="img" aria-label="Carpetas de YIXMO: Descargas, YIXMO, nombre de tu negocio, con Compras, Ventas, Registros, Almacén, Puesto y Copias de seguridad">
+   <div>Descargas / YIXMO / <b>Mi negocio</b></div>
+   <div>&nbsp;&nbsp;├─ Compras <i>· tickets C- en PDF</i></div>
+   <div>&nbsp;&nbsp;├─ Ventas <i>· tickets V- en PDF</i></div>
+   <div>&nbsp;&nbsp;├─ Registros <i>· reportes en Excel</i></div>
+   <div>&nbsp;&nbsp;├─ Almacén <i>· sacos guardados</i></div>
+   <div>&nbsp;&nbsp;├─ Puesto <i>· sacos en tu puesto de venta</i></div>
+   <div>&nbsp;&nbsp;└─ Copias de seguridad <i>· tus copias .yixmo</i></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="seguridad">
+ <div class="in">
+  <h2>Medidas de seguridad</h2>
+  <p class="lead">Tu negocio es tuyo. YIXMO está hecho para que nadie más lo vea, ni siquiera quien creó la app.</p>
+  <div class="sec" style="color:var(--ink)">
+   <div><b>Datos en tu equipo</b><p>Compras, ventas, montos, pagos, almacén y clientes se guardan solo en tu celular o computadora.</p></div>
+   <div><b>Código de acceso personal</b><p>Llega a tu correo. Es único, vence en 7 días, sirve una sola vez y se bloquea tras 5 intentos fallidos.</p></div>
+   <div><b>Clave protegida</b><p>Tu clave se guarda como huella cifrada. Nadie puede leerla, tampoco el creador.</p></div>
+   <div><b>PIN diario</b><p>4 números para entrar cada día. Tras varios intentos fallidos la entrada se bloquea unos minutos.</p></div>
+   <div><b>Copia diaria cifrada</b><p>Cada día la app cifra tu información en tu propio equipo (AES-256, con tu clave) y la guarda en tu carpeta privada del servidor. Nadie más puede abrirla.</p></div>
+   <div><b>Conexión segura</b><p>El registro y los códigos viajan por HTTPS. Las actualizaciones solo llegan desde la app oficial.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="creador">
+ <div class="in">
+  <h2>Qué recibe el creador de YIXMO y qué no</h2>
+  <p class="lead">El creador solo administra cuentas: sabe cuántas personas se registran y quiénes son, para darles o quitarles el acceso.</p>
+  <div class="vs">
+   <div class="box yes"><h3>Sí recibe (al registrarte)</h3>
+    <ul><li>Tus nombres y tu correo</li><li>Tu documento: DNI, RUC, CE o pasaporte</li><li>Tu empresa: nombre comercial, razón social y tipo</li><li>Tu usuario y el último día que abriste la app</li></ul>
+    <p style="margin:12px 0 0">Cada registro le llega como aviso a su correo, y en su panel ve cuántas personas se registran y cuántas usan la app.</p></div>
+   <div class="box no"><h3>Nunca recibe</h3>
+    <ul><li>Tus compras y ventas</li><li>Tus tickets, precios y montos</li><li>Tus pagos, deudas y clientes</li><li>Tu almacén ni tu puesto</li><li>Tu celular ni tu dirección (se quedan en tu equipo y salen solo en tu ticket)</li><li>Tu clave</li></ul>
+    <p style="margin:12px 0 0">Tu copia diaria se guarda en su servidor, pero va cerrada con tu clave: él no puede abrirla.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="recuperar" style="background:var(--card)">
+ <div class="in">
+  <h2>Cómo recuperar tu información y tu acceso</h2>
+  <p class="lead">Si te roban el celular, se cae, se rompe o lo cambias, recuperas todo solo con tu correo y tu clave. No necesitas guardar ningún archivo.</p>
+  <div class="two">
+   <div class="box hl" style="background:var(--bg)">
+    <span class="tag">Pasa sola, todos los días</span>
+    <h3>Tu copia diaria automática</h3>
+    <ol class="st">
+     <li><b>Cada día la app arma un paquete pequeño</b> con tus compras, ventas, pagos, deudas, almacén, puesto y tickets.</li>
+     <li><b>Lo cierra con tu clave en tu propio equipo</b> (cifrado AES-256). Sale de tu celular ya cerrado.</li>
+     <li><b>Lo guarda en tu carpeta privada del servidor</b> cuando hay internet. Si hoy no hay señal, lo sube la próxima vez que haya.</li>
+     <li><b>Nadie más puede abrirlo.</b>El creador de YIXMO guarda el paquete, pero no tiene tu clave.</li>
+    </ol>
+   </div>
+   <div class="box" style="background:var(--bg)">
+    <span class="tag">Perdí o cambié mi equipo</span>
+    <h3>Recuperar toda tu información</h3>
+    <ol class="st">
+     <li><b>Instala YIXMO en el equipo nuevo.</b></li>
+     <li><b>Toca INGRESAR</b> y escribe tu correo y tu clave.</li>
+     <li><b>Crea un PIN</b> para ese equipo.</li>
+     <li><b>Listo.</b>La app trae sola tu última copia diaria: vuelven tus compras, ventas, deudas, almacén y tickets.</li>
+    </ol>
+   </div>
+   <div class="box" style="background:var(--bg)">
+    <span class="tag">Olvidé mi clave</span>
+    <h3>Recuperar tu clave tú mismo</h3>
+    <ol class="st">
+     <li><b>En INGRESAR escribe tu correo</b> y toca <span class="k">Olvidé mi clave: enviarme un código</span>.</li>
+     <li><b>Abre tu correo</b> (revisa también spam) y copia el código.</li>
+     <li><b>Escribe el código y tu clave nueva</b> y toca <span class="k">GUARDAR CLAVE NUEVA</span>.</li>
+     <li><b>¿Olvidaste solo el PIN?</b>Toca “Olvidé mi PIN”, escribe tu clave y elige un PIN nuevo.</li>
+    </ol>
+   </div>
+   <div class="box" style="background:var(--bg)">
+    <span class="tag">Mi código de acceso venció o no lo tengo</span>
+    <h3>Recuperar tu código de acceso</h3>
+    <ol class="st">
+     <li><b>Escribe al creador de YIXMO</b> desde el correo con que te registraste.</li>
+     <li><b>Te llega un código nuevo a tu correo.</b>Dura 7 días y sirve una sola vez.</li>
+     <li><b>Toca TENGO MI CÓDIGO DE ACCESO</b> en la pantalla de inicio y escríbelo. Necesitas internet solo para este paso.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="two">
+   <div class="note" style="margin:0"><p><b>Cuida tu clave.</b> Si olvidas la clave y pierdes el equipo al mismo tiempo, la copia no se puede abrir, porque nadie más tiene la llave, ni el creador. Mientras tengas tu equipo, puedes cambiar la clave sin perder nada.</p></div>
+   <div class="box" style="background:var(--bg)"><h3>Copia extra, si quieres</h3><p style="margin:0">En Configuración toca <span class="k">HACER COPIA</span> para crear un archivo .yixmo, que queda en tu carpeta Copias de seguridad. Guárdalo en tu Google Drive o envíatelo a tu Gmail. Para usarlo: Configuración › <span class="k">RESTAURAR COPIA</span>, eliges el archivo y escribes la clave que tenías cuando lo hiciste.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="legal">
+ <div class="in">
+  <h2 id="terminos">Términos y condiciones</h2>
+  <p class="lead">Versión 2026-12-17.4. Son los mismos que aceptas dentro de la app.</p>
+  <details open>
+   <summary>Términos y condiciones de uso de YIXMO</summary>
+   <div class="legal"><ol>
+    <li><b>Qué es.</b> YIXMO es una herramienta para registrar compras y ventas por sacos y kilos, pagos, deudas y almacén de su propio negocio. La brinda el creador de la aplicación YIXMO (en adelante, "el creador").</li>
+    <li><b>Cuenta.</b> Para usarla debe registrarse con datos verdaderos. Usted cuida su clave y su PIN; lo que se haga con ellos se entiende hecho por usted. El acceso se activa cuando el creador le entrega un código de acceso personal. El creador puede suspender una cuenta por uso indebido, datos falsos o falta de pago, avisándole.</li>
+    <li><b>Sus datos de negocio son suyos.</b> Las compras, ventas, tickets, montos, pagos, almacén y puesto se guardan en SU equipo, en carpetas propias que la app crea sola (Compras, Ventas, Registros, Almacén, Puesto y Copias de seguridad). Cada día la app guarda además una copia CIFRADA con su clave en su carpeta privada del servidor, para que pueda recuperar todo si pierde el equipo. El creador guarda ese paquete pero NO tiene acceso a su contenido.</li>
+    <li><b>El ticket no es comprobante de pago.</b> Los tickets de YIXMO son comprobantes internos. No reemplazan a la boleta ni a la factura electrónica de SUNAT. Usted es responsable de sus obligaciones tributarias.</li>
+    <li><b>Pesos y montos.</b> La app registra los pesos y precios que usted o su balanza ingresan. Revise cada ticket antes de guardarlo. Un ticket guardado no se borra: se anula, para que quede constancia.</li>
+    <li><b>Copias de seguridad.</b> La copia diaria automática funciona cuando su cuenta está conectada a internet. Para recuperar todo en un equipo nuevo necesita su correo y su CLAVE. Si olvida la clave y pierde el equipo a la vez, la copia no se puede abrir, porque nadie más tiene la llave (ni el creador). Puede guardar copias extra en su Google Drive o Gmail (botón HACER COPIA).</li>
+    <li><b>Actualizaciones.</b> Solo el creador publica versiones nuevas, desde su servidor. Instale solo las que ofrece la app o la tienda oficial.</li>
+    <li><b>Responsabilidad.</b> La app se entrega con cuidado y se corrigen los errores que se reporten, pero no garantiza funcionar sin interrupciones (por ejemplo, sin internet o por fallas del equipo).</li>
+    <li><b>Cambios.</b> Si estos términos cambian, la app le pedirá aceptarlos otra vez.</li>
+    <li><b>Ley y contacto.</b> Rigen las leyes del Perú. Para consultas o reclamos, escriba por <a href="mailto:cmoscosoquispe@gmail.com">correo</a> o comuníquese por <a href="https://wa.me/51990072264">WhatsApp</a>.</li>
+   </ol></div>
+  </details>
+
+  <h2 id="privacidad" style="margin-top:44px">Política de privacidad</h2>
+  <p class="lead">Ley N.° 29733, Ley de Protección de Datos Personales, y su Reglamento.</p>
+  <details open>
+   <summary>Política de privacidad de YIXMO</summary>
+   <div class="legal"><ol>
+    <li><b>Responsable.</b> El creador de la aplicación YIXMO. Para más información, escriba por <a href="mailto:cmoscosoquispe@gmail.com">correo</a> o comuníquese por <a href="https://wa.me/51990072264">WhatsApp</a>.</li>
+    <li><b>Qué datos llegan al creador.</b> Solo: nombres de la persona, correo, documento (DNI, RUC, CE o pasaporte; o el DNI del responsable si es un grupo sin documento) y la empresa (nombre comercial, razón social y tipo). Además, para que funcione el acceso: su usuario y el último día que abrió la app (para contar cuántas personas la usan). Su celular y dirección se quedan en su equipo (salen en su ticket) y no se envían.</li>
+    <li><b>Para qué.</b> Solo para: (a) crear y proteger su cuenta, (b) que el creador verifique quién se registra y le dé o quite el acceso, (c) enviarle códigos de confirmación y de clave nueva, y (d) imprimir la cabecera de sus tickets. No se usan para publicidad ni se venden.</li>
+    <li><b>Qué NO podemos ver.</b> Sus compras, ventas, tickets, montos, pagos, deudas, almacén, puesto y clientes quedan en su equipo. La copia diaria que se guarda en el servidor va cifrada en su equipo con una llave que solo se abre con su clave: el creador no puede leerla.</li>
+    <li><b>Dónde se guardan.</b> En su equipo y en el servidor de cuentas del creador (Supabase), que puede estar fuera del Perú (flujo transfronterizo). Al registrarse se envía al correo del creador un aviso con sus datos de registro para que apruebe su acceso. Las claves se guardan cifradas (nadie, ni el creador, puede leerlas).</li>
+    <li><b>Quién los ve.</b> Solo el creador, y solo para administrar cuentas (dar permiso, suspender, enviar un código para clave nueva, corregir nombre o documento). Nunca se comparten con terceros, salvo mandato de la ley o de una autoridad.</li>
+    <li><b>Cuánto tiempo.</b> Mientras su cuenta exista. Si la borra, se eliminan del servidor sus datos de registro y sus copias de seguridad.</li>
+    <li><b>Sus derechos (ARCO).</b> Puede acceder, rectificar, cancelar (borrar) u oponerse al uso de sus datos: en la app (Configuración › Privacidad y mis datos › BORRAR MI CUENTA) o, si prefiere, escriba por <a href="mailto:cmoscosoquispe@gmail.com">correo</a> o comuníquese por <a href="https://wa.me/51990072264">WhatsApp</a>. Se responde en los plazos de ley. Si no queda conforme, puede acudir a la Autoridad Nacional de Protección de Datos Personales (Ministerio de Justicia y Derechos Humanos).</li>
+    <li><b>Seguridad.</b> Conexiones cifradas (HTTPS), claves con huella segura, código de acceso personal que vence y bloqueo tras varios intentos fallidos, copias de seguridad cifradas con su clave.</li>
+    <li><b>Consentimiento.</b> Al marcar "Acepto" usted da su consentimiento libre, previo, expreso e informado para este uso de sus datos. Puede retirarlo borrando su cuenta.</li>
+   </ol></div>
+  </details>
+ </div>
+</section>
+
+<section class="band faq" id="preguntas" style="background:var(--card)">
+ <div class="in">
+  <h2 id="instalar">Preguntas frecuentes</h2>
+  <details open><summary>¿Cómo instalo el APK en Android?</summary><div class="legal"><p>Toca “Descargar para Android”. Cuando termine, abre el archivo. Si el celular avisa que no permite apps de fuentes desconocidas, toca Configuración, activa “Permitir de esta fuente” para tu navegador y vuelve a tocar Instalar. Para actualizar, la app te muestra el botón ACTUALIZAR y tus datos se conservan.</p></div></details>
+  <details open><summary>¿Y en iPhone o iPad?</summary><div class="legal"><p>La versión para iPhone y iPad está en preparación y se anunciará en esta página.</p></div></details>
+  <details open><summary>¿Necesito internet?</summary><div class="legal"><p>Solo para registrarte, confirmar tu correo y activar tu código de acceso. Pesar, guardar tickets y ver registros funciona sin internet. La copia diaria se sube cuando vuelve la señal. Para enviar por WhatsApp sí necesitas datos o Wi-Fi.</p></div></details>
+  <details open><summary>¿Puedo usarla en celular y en laptop?</summary><div class="legal"><p>Sí. Entras con tu correo y clave en cada equipo. Al entrar en un equipo nuevo, la app trae tu última copia diaria.</p></div></details>
+  <details open><summary>¿Cuánto pesa la copia de seguridad?</summary><div class="legal"><p>Es un paquete pequeño y comprimido con tu base de datos y tus tickets PDF. La copia extra .yixmo cabe sin problema en el espacio gratis de Google Drive o como adjunto de Gmail.</p></div></details>
+  <details open><summary>¿Cómo borro mi cuenta?</summary><div class="legal"><p>En Configuración › Privacidad y mis datos › BORRAR MI CUENTA. Se borran del servidor tu cuenta, tus datos de registro y tus copias diarias. Si quieres conservar tus registros, haz antes una copia extra con HACER COPIA.</p></div></details>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <div><a class="logo" href="#inicio"><b>Y</b>YIXMO</a><p style="margin-top:10px">Compra y venta por sacos y kilos, en tu mano.<br>Versión 2.6.0 · Hecho en el Perú</p></div>
+  <div id="contacto"><p><b style="color:#fff">Más información</b><br>
+   <a href="mailto:cmoscosoquispe@gmail.com">Escribir un correo</a> · <a href="https://wa.me/51990072264">WhatsApp</a></p>
+   <p><a href="#terminos">Términos y condiciones</a> · <a href="#privacidad">Política de privacidad</a></p></div>
+ </div>
+</footer>
+</body>
+</html>

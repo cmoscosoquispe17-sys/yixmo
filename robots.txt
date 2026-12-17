@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cmoscosoquispe17-sys.github.io/yixmo/sitemap.xml
